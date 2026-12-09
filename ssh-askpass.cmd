@@ -1,2 +1,4 @@
 @echo off
-   echo %SSH_CREDENTIAL_PASSWORD%
+setlocal EnableDelayedExpansion
+echo(!SSH_CREDENTIAL_PASSWORD!
+endlocal

@@ -1,6 +1,6 @@
 @{
     RootModule        = 'SshSession.psm1'
-    ModuleVersion     = '2.0.0'
+    ModuleVersion     = '2.0.1'
     GUID              = 'a3f7e8d2-5b4c-4a1f-9e6d-8c2b3a4f5e6d'
     Author            = 'Jan Blomberg'
     CompanyName       = ''
@@ -29,6 +29,10 @@
             LicenseUri   = ''
             ProjectUri   = ''
             ReleaseNotes = @'
+2.0.1
+- Fixed Windows askpass handling of passwords containing command-shell metacharacters.
+- Fixed Enter-SshConsole TTY allocation when launching a specific remote shell.
+
 2.0.0
 - Breaking: StableForSeconds now requires the current OS boot to be at least the requested age instead of requiring uninterrupted successful SSH probes
 - Temporary SSH and network failures no longer reset stability; an actual OS restart naturally resets the remote uptime
