@@ -1677,6 +1677,10 @@ function Enter-SshConsole {
     # Build SSH arguments
     $sshArgs = @('-o', 'StrictHostKeyChecking=no')
 
+    if ($Shell -ne 'Default') {
+        $sshArgs += '-t'
+    }
+
     if ($hasPort) {
         $sshArgs += @('-p', $Port)
     }
@@ -1700,8 +1704,6 @@ function Enter-SshConsole {
 
     # When a specific shell is requested, force TTY allocation and append the shell command
     if ($Shell -ne 'Default') {
-        $sshArgs += '-t'
-
         if ($Shell -eq 'pwsh' -or $Shell -eq 'powershell') {
             # Set a prompt function that mimics Enter-PSSession's [hostname]: PS path> format
             # Use -EncodedCommand to avoid escaping issues across shell layers
